@@ -4,42 +4,23 @@
 import type { SiteConfig } from "@/types"
 
 export const siteConfig: SiteConfig = {
-  name: "StarterKit",
+  name: "개발 블로그",
   description:
-    "Next.js 15 + TypeScript + Tailwind CSS v4 + ShadcnUI로 구축된 모던 웹 스타터킷",
+    "Notion을 CMS로 활용한 개인 기술 블로그 — 개발 경험과 인사이트를 공유합니다.",
   url: "https://example.com",
 
   // 상단 네비게이션 링크 — Navbar에서 직접 참조
-  // "기능"/"가격" 앵커 링크는 푸터에서만 노출 (헤더에는 불필요)
   navLinks: [
     { label: "홈", href: "/" },
-    { label: "대시보드", href: "/dashboard" },
+    { label: "카테고리", href: "/category" },
   ],
 
   // 푸터 링크 그룹 — Footer에서 직접 참조
   footerLinks: [
     {
-      group: "제품",
+      group: "카테고리",
       links: [
-        { label: "기능", href: "/#features" },
-        { label: "가격", href: "/#pricing" },
-        { label: "로드맵", href: "/roadmap" },
-      ],
-    },
-    {
-      group: "리소스",
-      links: [
-        { label: "문서", href: "/docs" },
-        { label: "블로그", href: "/blog" },
-        { label: "지원", href: "/support" },
-      ],
-    },
-    {
-      group: "회사",
-      links: [
-        { label: "소개", href: "/about" },
-        { label: "채용", href: "/careers" },
-        { label: "개인정보처리방침", href: "/privacy" },
+        { label: "전체 글", href: "/" },
       ],
     },
   ],
@@ -47,6 +28,5 @@ export const siteConfig: SiteConfig = {
   // 소셜 링크 — Footer 소셜 아이콘에서 참조
   socialLinks: {
     github: "https://github.com",
-    twitter: "https://twitter.com",
   },
 }

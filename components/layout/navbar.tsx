@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     // sticky + backdrop-blur: 스크롤해도 상단 고정, 배경 흐림 효과로 가독성 유지
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-sm">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
         {/* 로고 영역 */}
         <Link
           href="/"
@@ -58,7 +58,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
 
-          {/* 모바일 햄버거 메뉴 — md 미만에서만 표시 (CSS로 제어, hydration 일치) */}
+          {/* 모바일 햄버거 메뉴 — md 미만에서만 표시 */}
           <div className="md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>

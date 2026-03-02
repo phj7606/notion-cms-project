@@ -34,15 +34,41 @@ export interface SiteConfig {
 // fullscreen: 전체 화면 오버레이로 표시
 export type SpinnerVariant = "inline" | "fullscreen"
 
-// DataTable 컬럼 정의 타입
-// TData 제네릭으로 어떤 데이터 구조도 타입 안전하게 지원
-export interface TableColumn<TData> {
-  // 컬럼 고유 식별자 (정렬 키로도 사용)
-  key: keyof TData | string
-  // 헤더에 표시될 텍스트
-  header: string
-  // 데이터를 렌더링하는 커스텀 함수 (선택적 — 없으면 raw 값 표시)
-  cell?: (row: TData) => React.ReactNode
-  // 정렬 가능 여부
-  sortable?: boolean
+// Notion 데이터베이스에서 가져오는 블로그 글 타입
+// Notion 데이터베이스 속성과 1:1 대응
+export interface Post {
+  // Notion 페이지 ID — slug로 활용 (URL 안전 형태)
+  id: string
+  // Title 속성 (title 타입)
+  title: string
+  // Category 속성 (select 타입) — 카테고리 필터링에 사용
+  category: string
+  // Tags 속성 (multi_select 타입) — 배열로 관리
+  tags: string[]
+  // Published 속성 (date 타입) — ISO 8601 문자열
+  publishedAt: string
+  // Status 속성 (select 타입) — "초안" | "발행됨"
+  status: "초안" | "발행됨"
 }
+
+// 글 상세 페이지에서 사용하는 이전/다음 글 네비게이션 타입
+export interface PostNavigation {
+  prev: Pick<Post, "id" | "title"> | null
+  next: Pick<Post, "id" | "title"> | null
+}
+
+// Notion 블록 렌더링을 위한 공통 블록 타입
+// @notionhq/client의 BlockObjectResponse를 래핑하여 렌더러에서 활용
+export type NotionBlockType =
+  | "paragraph"
+  | "heading_1"
+  | "heading_2"
+  | "heading_3"
+  | "bulleted_list_item"
+  | "numbered_list_item"
+  | "code"
+  | "image"
+  | "quote"
+  | "divider"
+  | "callout"
+  | "toggle"
